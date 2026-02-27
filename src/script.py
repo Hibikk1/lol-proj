@@ -1,7 +1,7 @@
 import pandas as pd
 
-df = pd.read_csv("/home/hibikk1/lol-learn/data/processed/player_data.csv")
-full_data = pd.read_csv("/home/hibikk1/lol-learn/data/final1.csv")
+df = pd.read_csv("data/processed/player_data.csv")
+full_data = pd.read_csv("data/final1.csv")
 
 def get_blueteam_player_stats(player_names, stats):
     #given a list of 5 players in role order, return a single row DF with combined stats.

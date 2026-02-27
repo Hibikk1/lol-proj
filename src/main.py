@@ -3,7 +3,7 @@ import pandas as pd
 from script import get_blueteam_champs,get_redteam_champs,get_blueteam_player_stats,get_redteam_player_stats,get_whole_data
 
 loaded_model = XGBClassifier()
-loaded_model.load_model("/home/hibikk1/lol-learn/notebooks/lol_win_predictor_baseline2.json")
+loaded_model.load_model("/home/hibikk1/lol-learn/lol_win_predictor_baseline.json")
 
 player_stats = pd.read_csv("/home/hibikk1/lol-learn/data/processed/player_data.csv")
 df = pd.read_csv("/home/hibikk1/lol-learn/data/final1.csv")

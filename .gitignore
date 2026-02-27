@@ -4,6 +4,7 @@ __pycache__/
 *.log
 *.csv
 *.json
+!lol_win_predictor_baseline.json
 *.ipynb
 data/
 venv/
