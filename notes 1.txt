@@ -1,0 +1,12 @@
+change evaluation metric
+probably  move away from one hot encoding (dimensionality too high, champions too sparse)
+mixed effects linear model (read up)
+think about features
+document things you think the current model sucks at.
+
+
+
+1. I gave some ideas above, but think about and document what are the problems/statistical biases you might have with the v0 setup using off the shelf gbm models
+2. Think about the biggest things you want to adjust for - is it patch? region? priors on teams? The most convincing/powerful way to identify good covariates is really the scientific method - form hypotheses then test them (I think patch is the most important - you can design a stats test, perhaps some kind of anova to see how much patch can affect predictions)
+3. Don't get stuck on getting something completely right - most of the time you want to do something simple to get the right direction first, then think about it later
+4. Finally, after thinking about the above, decide what kind of model can most easily capture the most important effects (is a team's prior performance very indicative of outcomes? >> maybe look for bayesian.. maybe patch is important? >> some kind of random effect control, etc.)
