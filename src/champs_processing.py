@@ -1,7 +1,7 @@
 import pandas as pd
 from pathlib import Path
 
-df = pd.read_csv("/home/hibikk1/lol-learn/data/raw/data.csv", index_col = 0)
+df = pd.read_csv("data/raw/data.csv", index_col = 0)
 
 champ_columns = [col for col in df.columns if "player" not in col.lower() and "win" not in col.lower()]
 def parse_column_name(col):
@@ -33,6 +33,4 @@ for col in champ_columns:
     encoded = pd.concat([encoded,dummies], axis=1)
 
 final_df = pd.concat([encoded, df["BWIN"]],axis=1)
-filepath = Path('/home/hibikk1/lol-learn/data/encoded_champs.csv')
-filepath.parent.mkdir(parents=True, exist_ok=True) 
-final_df.to_csv(filepath)
+final_df.to_csv('data/processed/encoded_champ.csv')

@@ -17,12 +17,12 @@ def weighted_avg(df, col):
     return (df[col]*weight).sum() / weight.sum()    
 
 #combine past 6 years
-files = ["/home/hibikk1/lol-learn/data/2020 player stats.csv",
-         "/home/hibikk1/lol-learn/data/2021 player stats.csv",
-         "/home/hibikk1/lol-learn/data/2022 player stats.csv",
-         "/home/hibikk1/lol-learn/data/2023 player stats.csv",
-         "/home/hibikk1/lol-learn/data/2024 player stats.csv",
-         "/home/hibikk1/lol-learn/data/2025 player stats.csv"]
+files = ["data/raw/2020 player stats.csv",
+         "data/raw/2021 player stats.csv",
+         "data/raw/2022 player stats.csv",
+         "data/raw/2023 player stats.csv",
+         "data/raw/2024 player stats.csv",
+         "data/raw/2025 player stats.csv"]
 
 dfs = [pd.read_csv(file) for file in files]
 player_stats = pd.concat(dfs,ignore_index=True)
@@ -65,6 +65,4 @@ merged_stats = player_stats.groupby("PLAYER").apply(
     })
 )
 
-filepath = Path('/home/hibikk1/lol-learn/data/player_data.csv')
-filepath.parent.mkdir(parents=True, exist_ok=True) 
-merged_stats.to_csv(filepath)
+merged_stats.to_csv('data/processed/player_data.csv')

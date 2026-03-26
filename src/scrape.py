@@ -93,6 +93,4 @@ for x in range(62978, 72649):
     match_df = pd.DataFrame([game])
     df = pd.concat([df, match_df], ignore_index= True)
 #turn it to a csv file
-filepath = Path('/home/hibikk1/lol-learn/data/data.csv')
-filepath.parent.mkdir(parents=True, exist_ok=True) 
-df.to_csv(filepath)
+df.to_csv('data/raw/data.csv')

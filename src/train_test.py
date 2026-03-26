@@ -3,7 +3,7 @@ import xgboost as xgb
 from xgboost import XGBClassifier
 import sklearn
 
-df = pd.read_csv("/home/hibikk1/lol-learn/data/final1.csv")
+df = pd.read_csv("data/processed/final1.csv")
 
 x = df.drop("BWIN", axis=1)
 y = df["BWIN"]
